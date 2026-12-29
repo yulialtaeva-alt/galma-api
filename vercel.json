@@ -1,1 +1,5 @@
-{ "rewrites": [ { "source": "/:path*", "destination": "https://xglxikkyjmbtyctybvfq.supabase.co/:path*" } ] }
+{
+  "rewrites": [
+    { "source": "/:path*", "destination": "/api/proxy/:path*" }
+  ]
+}
