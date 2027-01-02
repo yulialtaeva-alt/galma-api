@@ -3,7 +3,8 @@ const UPSTREAM_HOST = new URL(UPSTREAM).host;
 
 const ALLOWED_ORIGINS = new Set([
   "https://galma-club.ru",
-  "https://www.galma-club.ru"
+  "https://www.galma-club.ru",
+  "https://galma-next-navigation.vercel.app"
 ]);
 
 const REQUEST_HEADERS = [
@@ -54,14 +55,14 @@ function applyCors(req, res) {
 function getForwardPath(req) {
   const queryPath = req.query && req.query.path;
   if (Array.isArray(queryPath)) return queryPath.join("/");
-  if (typeof queryPath === "string" && queryPath) return queryPath.replace(/^\/+/, "");
+  if (typeof queryPath === "string" && queryPath) return queryPath.replace(/^\\/+/, "");
 
   const pathname = new URL(req.url, "https://galma-api.vercel.app").pathname;
   const directPrefix = "/api/proxy/";
   if (pathname.startsWith(directPrefix)) {
     return pathname.slice(directPrefix.length);
   }
-  return pathname.replace(/^\/+/, "");
+  return pathname.replace(/^\\/+/, "");
 }
 
 module.exports = async function handler(req, res) {
