@@ -60,7 +60,7 @@ function getForwardPath(req) {
   const pathname = new URL(req.url, "https://galma-api.vercel.app").pathname;
   const directPrefix = "/api/proxy/";
   if (pathname.startsWith(directPrefix)) {
-  return pathname.replace(/^\/+/, "");
+    return pathname.slice(directPrefix.length).replace(/^\/+/, "");
   }
   return pathname.replace(/^\/+/, "");
 }
